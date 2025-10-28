@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Transaction Type - Programmable Security for Ethereum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #374151;
+            background: #ffffff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .narrow-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+        
+        /* Header */
+        .header {
+            border-bottom: 1px solid #e5e7eb;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            list-style: none;
+        }
+        
+        .nav-tabs li {
+            position: relative;
+        }
+
+        .nav-tabs a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav-tabs a:hover {
+            color: #3b82f6;
+        }
+
+        .nav-tabs a.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        .demo-btn-wrapper {
+        }
+
+        .demo-btn {
+            padding: 0.6rem 2rem;
+            background: #ffffff;
+            color: #3b82f6 !important;
+            border-radius: 0.6rem;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            border: 2px solid #3b82f6 !important;
+            border-bottom: 2px solid #3b82f6 !important;
+            cursor: not-allowed;
+            position: relative;
+            min-width: 120px;
+        }
+
+        .demo-btn:hover {
+            color: #3b82f6 !important;
+        }
+
+        .demo-btn::after {
+            content: 'Coming Soon';
+            position: absolute;
+            top: -12px;
+            right: -18px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.4rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+        }
+
+        .eip-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #dbeafe;
+            color: #3b82f6;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        
+        .hero-description {
+            font-size: 1.15rem;
+            color: #4b5563;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+            font-weight: 600;
+        }
+        
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-disabled {
+            background: #ffffff !important;
+            color: #3b82f6 !important;
+            cursor: not-allowed !important;
+            position: relative;
+            border-radius: 0.6rem !important;
+            border: 2px solid #3b82f6 !important;
+        }
+
+        .btn-disabled:hover {
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .btn-disabled::after {
+            content: 'Coming Soon';
+            position: absolute;
+            top: -12px;
+            right: -18px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+            white-space: nowrap;
+        }
+
+        .btn-secondary-disabled {
+            background: #ffffff !important;
+            color: #3b82f6 !important;
+            border: 2px solid #3b82f6 !important;
+            cursor: not-allowed !important;
+            position: relative;
+            border-radius: 0.6rem !important;
+        }
+
+        .btn-secondary-disabled:hover {
+            transform: none !important;
+            background: #ffffff !important;
+            color: #3b82f6 !important;
+        }
+
+        .btn-secondary-disabled::after {
+            content: 'Coming Soon';
+            position: absolute;
+            top: -12px;
+            right: -18px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+            white-space: nowrap;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 4rem 0;
+            background: #ffffff;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #111827;
+        }
+
+        .section-intro {
+            text-align: center;
+            color: #6b7280;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .problem-card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+        
+        .problem-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18);
+            transform: translateY(-6px);
+        }
+        
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .problem-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+        
+        .problem-description {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .solution-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        .solution-card:hover {
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.15);
+            transform: translateY(-4px);
+            border-color: #3b82f6;
+        }
+        
+        .solution-number {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .solution-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        
+        .solution-description {
+            color: #6b7280;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+        
+        .feature-description {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        /* How it Works */
+        .how-section {
+            padding: 5rem 0;
+            background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+        }
+        
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .workflow-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+        
+        .workflow-step:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 2rem;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem;
+            color: #111827;
+        }
+        
+        .step-description {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        /* Workflow Diagram */
+        .workflow-diagram {
+            background: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 3rem;
+        }
+        
+        .diagram-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #111827;
+        }
+        
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .flow-node {
+            padding: 1.5rem 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .flow-node.user {
+            background: #dbeafe;
+        }
+        
+        .flow-node.provider {
+            background: #f3e8ff;
+        }
+        
+        .flow-node.validator {
+            background: #dcfce7;
+        }
+        
+        .flow-node.chain {
+            background: #fef3c7;
+        }
+        
+        .flow-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .flow-label {
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .flow-arrow-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #3b82f6;
+        }
+        
+        .flow-arrow-label span {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+        
+        .benefit-description {
+            color: #6b7280;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Code Section */
+        .code-section {
+            padding: 5rem 0;
+            background: linear-gradient(180deg, #f9fafb 0%, #ffffff 100%);
+        }
+        
+        .code-example {
+            background: #1e293b;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 2rem;
+            border: 1px solid #334155;
+        }
+        
+        .code-header {
+            background: #334155;
+            padding: 1rem 1.5rem;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-bottom: 1px solid #475569;
+        }
+        
+        .code {
+            padding: 1.5rem;
+            color: #e2e8f0;
+            font-family: 'Monaco', 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        
+        .code .keyword {
+            color: #c084fc;
+            font-weight: 600;
+        }
+        
+        .code .property {
+            color: #60a5fa;
+        }
+        
+        .code .string {
+            color: #34d399;
+        }
+        
+        .code .number {
+            color: #fbbf24;
+        }
+        
+        .code .comment {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+        
+        .demo-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .demo-step {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .demo-step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .demo-step-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+        
+        .demo-step-desc {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* Specification Page */
+        .spec-content {
+            padding: 3rem 0;
+        }
+        
+        .spec-meta {
+            background: #f9fafb;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 3rem;
+        }
+        
+        .spec-meta-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .spec-meta-label {
+            font-weight: 600;
+            color: #6b7280;
+        }
+        
+        .spec-meta-value {
+            color: #111827;
+        }
+        
+        .spec-section {
+            margin-bottom: 3rem;
+        }
+        
+        .spec-section h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #111827;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .spec-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: #111827;
+        }
+        
+        .spec-section p {
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .spec-section ul, .spec-section ol {
+            margin-bottom: 1.5rem;
+        }
+        
+        .spec-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        .spec-section th, .spec-section td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .spec-section th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #111827;
+        }
+        
+        .spec-section td {
+            color: #4b5563;
+        }
+
+        .design-decisions {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .decision-card {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .decision-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+        
+        .decision-content {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+
+        /* Timeline Page */
+        .timeline-content {
+            padding: 3rem 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 4rem;
+            margin-top: 2rem;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 3rem;
+            width: 3px;
+            background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: -3.5rem;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid #3b82f6;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            z-index: 1;
+        }
+        
+        .timeline-marker.completed {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+        
+        .timeline-date {
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #111827;
+        }
+        
+        .timeline-description {
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        /* Community Page */
+        .community-content {
+            padding: 3rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .community-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .community-link {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e5e7eb;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+        }
+        
+        .community-link:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.18);
+            transform: translateY(-6px);
+        }
+        
+        .community-link-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .community-link-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+        
+        .community-link-desc {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .builder-program {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .builder-program h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .builder-program p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Builder Program Section */
+        .builder-hero {
+            background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%);
+            padding: 3rem;
+            border-radius: 1rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border: 2px solid #93c5fd;
+        }
+        
+        .builder-hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e40af;
+        }
+        
+        .builder-hero .subtitle {
+            font-size: 1.2rem;
+            color: #4b5563;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .builder-hero .builder-cta {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .builder-overview {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            border: 2px solid #e5e7eb;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .builder-overview h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        
+        .builder-benefits {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .builder-benefit-item {
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+        
+        .builder-benefit-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .builder-benefit-text {
+            color: #4b5563;
+            line-height: 1.7;
+        }
+        
+        .builder-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 4rem;
+        }
+        
+        .faq-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .faq-item:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+        }
+        
+        .faq-item.active {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.12);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #111827;
+            user-select: none;
+            transition: all 0.2s;
+        }
+        
+        .faq-question:hover {
+            background: #f9fafb;
+            color: #3b82f6;
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            transition: transform 0.3s;
+            font-weight: 300;
+            line-height: 1;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-answer-content {
+            padding: 0 1.5rem 1.5rem;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+
+        /* Demo Page */
+        .demo-content {
+            padding: 3rem 0;
+        }
+        
+        .demo-hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .demo-hero h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        
+        .demo-hero p {
+            font-size: 1.2rem;
+            color: #6b7280;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-note {
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .problem-grid,
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .problem-grid,
+            .features-grid,
+            .workflow-steps,
+            .benefits-grid,
+            .demo-steps,
+            .stats-grid,
+            .community-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body lang="zh-CN">
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Secure Transaction Type</div>
+                <div class="nav-container">
+                    <nav>
+                        <ul class="nav-tabs">
+                            <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                            <li><a href="#" class="nav-link" data-page="spec">Specification</a></li>
+                            <li><a href="#" class="nav-link" data-page="timeline">Roadmap</a></li>
+                            <li><a href="#" class="nav-link" data-page="community">Community</a></li>
+                        </ul>
+                    </nav>
+                    <div class="demo-btn-wrapper">
+                        <a href="#" class="demo-btn" onclick="return false;">Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="eip-badge" >EIP Proposal</div>
+                    <h1 class="hero-title" >Secure Transaction Type</h1>
+                    <p class="hero-subtitle" >Programmable Security for Ethereum Transactions</p>
+                    <p class="hero-description" >A new transaction type that embeds security checks directly into the Ethereum protocol layer, enabling on-chain enforced and verifiable security protection. Users can freely choose security providers and check levels, with transactions only executed after passing verification.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary" data-page="spec" >View Specification</a>
+                        <a href="#" class="btn btn-secondary-disabled" onclick="return false;">Try Demo</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem Section -->
+            <section class="problem-section">
+                <div class="container">
+                    <h2 class="section-title" >Current Security Challenges</h2>
+                    <p class="section-intro" >Existing security solutions have many limitations and cannot provide truly reliable protection</p>
+                    
+                    <div class="problem-grid">
+                        <div class="problem-card">
+                            <div class="problem-icon">⚠️</div>
+                            <h3 class="problem-title" >Not Verifiable</h3>
+                            <p class="problem-description" >Security check results rely on third-party services, users cannot verify their authenticity and reliability</p>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-icon">🔓</div>
+                            <h3 class="problem-title" >Can Be Bypassed</h3>
+                            <p class="problem-description" >Attackers can interact directly with contracts, easily bypassing wallet or browser security checks</p>
+                        </div>
+                        <div class="problem-card">
+                            <div class="problem-icon">🏢</div>
+                            <h3 class="problem-title" >Centralization Risk</h3>
+                            <p class="problem-description" >Reliance on single service providers creates risks of single points of failure, censorship and privacy leaks</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Solution Section -->
+            <section class="solution-section">
+                <div class="container">
+                    <h2 class="section-title" >Our Solution</h2>
+                    <p class="section-intro" >Make security checks a precondition for transaction execution, not an external add-on</p>
+                    
+                    <div class="solution-grid">
+                        <div class="solution-card">
+                            <div class="solution-number">1</div>
+                            <h3 class="solution-title" >Protocol-level Security</h3>
+                            <p class="solution-description" >Through a new transaction type, security checks are directly embedded into the Ethereum protocol. Validator nodes will enforce security verification results before executing transactions.</p>
+                        </div>
+                        <div class="solution-card">
+                            <div class="solution-number">2</div>
+                            <h3 class="solution-title" >Decentralized Market</h3>
+                            <p class="solution-description" >Anyone can become a security provider, with quality ensured through competitive mechanisms. Users can freely choose trusted providers.</p>
+                        </div>
+                        <div class="solution-card">
+                            <div class="solution-number">3</div>
+                            <h3 class="solution-title" >Verifiable Results</h3>
+                            <p class="solution-description" >All verification results are cryptographically signed and recorded on-chain, allowing anyone to verify their authenticity and integrity.</p>
+                        </div>
+                        <div class="solution-card">
+                            <div class="solution-number">4</div>
+                            <h3 class="solution-title" >Flexible and Customizable</h3>
+                            <p class="solution-description" >Users can customize security check types, budgets and fault tolerance levels according to their needs for personalized security protection.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features-section">
+                <div class="container">
+                    <h2 class="section-title" >Key Features</h2>
+                    <p class="section-intro" >Bringing a new security mechanism to the Ethereum ecosystem</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🔐</div>
+                            <h3 class="feature-title" >Native Integration</h3>
+                            <p class="feature-description" >Security becomes part of the transaction itself, not an external add-on</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">✅</div>
+                            <h3 class="feature-title" >On-chain Verification</h3>
+                            <p class="feature-description" >Verification results are cryptographically signed, fully transparent and traceable</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌐</div>
+                            <h3 class="feature-title" >Decentralized</h3>
+                            <p class="feature-description" >Open market mechanism, anyone can provide security services</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">👤</div>
+                            <h3 class="feature-title" >User Control</h3>
+                            <p class="feature-description" >Freely choose security providers and check levels</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🚫</div>
+                            <h3 class="feature-title" >Cannot Be Bypassed</h3>
+                            <p class="feature-description" >Protocol-level enforcement, attackers cannot bypass security checks</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3 class="feature-title" >Efficient Execution</h3>
+                            <p class="feature-description" >Parallel verification mechanism, does not affect transaction processing speed</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How it Works -->
+            <section class="how-section">
+                <div class="container">
+                    <h2 class="section-title" >How It Works</h2>
+                    <p class="section-intro" >Three simple steps to achieve comprehensive transaction security</p>
+                    
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title" >User Initiates Transaction</h3>
+                            <p class="step-description" >User creates a secure transaction type transaction, specifying required security checks and verification parameters.</p>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title" >Provider Verification</h3>
+                            <p class="step-description" >Multiple security providers check transactions in parallel, performing smart contract audits, phishing detection and other security analyses.</p>
+                        </div>
+                        <div class="workflow-step">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title" >Result Aggregation & Execution</h3>
+                            <p class="step-description" >Verification results are cryptographically signed and aggregated. If checks fail, transaction is blocked; if passed, execution continues.</p>
+                        </div>
+                    </div>
+
+                    <!-- Workflow Diagram -->
+                    <div class="workflow-diagram">
+                        <div class="diagram-title" >Transaction Flow Diagram</div>
+                        <div class="flow-container">
+                            <div class="flow-node user">
+                                <div class="flow-icon">👤</div>
+                                <div class="flow-label" >User</div>
+                            </div>
+                            
+                            <div class="flow-arrow-label">
+                                <div class="flow-arrow">→</div>
+                                <span >Send Transaction</span>
+                            </div>
+                            
+                            <div class="flow-node provider">
+                                <div class="flow-icon">🛡️</div>
+                                <div class="flow-label" >Security Provider</div>
+                            </div>
+                            
+                            <div class="flow-arrow-label">
+                                <div class="flow-arrow">→</div>
+                                <span >Verification Result</span>
+                            </div>
+                            
+                            <div class="flow-node validator">
+                                <div class="flow-icon">✅</div>
+                                <div class="flow-label" >Validator</div>
+                            </div>
+                            
+                            <div class="flow-arrow-label">
+                                <div class="flow-arrow">→</div>
+                                <span >Execute</span>
+                            </div>
+                            
+                            <div class="flow-node chain">
+                                <div class="flow-icon">⛓️</div>
+                                <div class="flow-label" >On-chain</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Benefits -->
+            <section class="benefits-section">
+                <div class="container">
+                    <h2 class="section-title" >Core Advantages</h2>
+                    <p class="section-intro" >Secure Transaction Type makes security a native protocol feature, not an external plugin</p>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🔒</div>
+                            <h3 class="benefit-title" >Native Security</h3>
+                            <p class="benefit-description" >Security becomes a programmable part of the transaction itself, not an external add-on</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">✅</div>
+                            <h3 class="benefit-title" >Verifiability</h3>
+                            <p class="benefit-description" >All security check results are cryptographically signed, verifiable on-chain, transparent and traceable</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🏪</div>
+                            <h3 class="benefit-title" >Market-driven</h3>
+                            <p class="benefit-description" >Competitive market ensures service quality, promotes innovation and decentralization</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon">👤</div>
+                            <h3 class="benefit-title" >User Autonomy</h3>
+                            <p class="benefit-description" >Users freely choose security providers and check levels, full control</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Code Example -->
+            <section class="code-section">
+                <div class="container">
+                    <h2 class="section-title" >Quick Start</h2>
+                    <p class="section-intro" >Just a few lines of code to add security protection to your transactions</p>
+                    
+                    <div class="code-example">
+                        <div class="code-header">JavaScript - <span >Send Secure Transaction</span></div>
+                        <div class="code"><span class="keyword">const</span> secureTransaction = {
+  <span class="property">type</span>: <span class="number">5</span>,
+  <span class="property">to</span>: <span class="string">'0x742d35Cc694C0532925EBd7102B78c6d9b83f040'</span>,
+  <span class="property">value</span>: ethers.utils.parseEther(<span class="string">'1.0'</span>),
+  
+  <span class="comment">// Security Configuration</span>
+  <span class="property">securityChecks</span>: [<span class="string">'malicious_contract'</span>, <span class="string">'honeypot_token'</span>],
+  <span class="property">securityBudget</span>: ethers.utils.parseEther(<span class="string">'0.01'</span>),
+  <span class="property">faultTolerance</span>: <span class="number">2</span>  <span class="comment">// Requires 2/3 providers to pass</span>
+};
+
+<span class="keyword">const</span> tx = <span class="keyword">await</span> wallet.sendTransaction(secureTransaction);</div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="#" data-page="spec" class="btn btn-secondary" >View Full Specification →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Steps Section on Home Page -->
+            <section class="demo-section">
+                <div class="container">
+                    <h2 class="section-title" >🧪 Try Demo</h2>
+                    <p class="section-intro" >Experience the complete process of Secure Transaction Type on testnet, witness the actual effect of programmable security</p>
+                    
+                    <div class="demo-steps">
+                        <div class="demo-step">
+                            <div class="demo-step-icon">🎁</div>
+                            <div class="demo-step-title">1. Get Test Address & Tokens</div>
+                            <div class="demo-step-desc">Claim your test address and receive test ETH</div>
+                        </div>
+                        <div class="demo-step">
+                            <div class="demo-step-icon">🛡️</div>
+                            <div class="demo-step-title">2. Choose Provider</div>
+                            <div class="demo-step-desc">Select your trusted security provider</div>
+                        </div>
+                        <div class="demo-step">
+                            <div class="demo-step-icon">📤</div>
+                            <div class="demo-step-title">3. Send Transaction</div>
+                            <div class="demo-step-desc">Create and send secure transaction</div>
+                        </div>
+                        <div class="demo-step">
+                            <div class="demo-step-icon">✅</div>
+                            <div class="demo-step-title">4. View Results</div>
+                            <div class="demo-step-desc">Observe security checks in action</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <a href="#" class="btn btn-primary btn-disabled" onclick="return false;" style="font-size: 1.1rem; padding: 1rem 3rem;" >Launch Demo App</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Specification Page -->
+        <div id="spec" class="page">
+            <div class="narrow-container">
+                <div class="spec-content">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;" >Technical Specification</h1>
+                    <p style="color: #6b7280; font-size: 1.1rem; margin-bottom: 2rem;"><span >Secure Transaction Type - Programmable Security</span></p>
+
+                    <div class="spec-meta">
+                        <div class="spec-meta-grid">
+                            <span class="spec-meta-label" >Status:</span>
+                            <span class="spec-meta-value" >Draft</span>
+                            
+                            <span class="spec-meta-label" >Type:</span>
+                            <span class="spec-meta-value" >Standards Track - Core</span>
+                            
+                            <span class="spec-meta-label" >Created:</span>
+                            <span class="spec-meta-value">2025-10-23</span>
+                            
+                            <span class="spec-meta-label" >Requires:</span>
+                            <span class="spec-meta-value" >EIP-2718 (Typed Transaction Envelope)</span>
+                        </div>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Abstract</h2>
+                        <p>This EIP introduces a new transaction type (type=5) to allow users to specify required off-chain security checks before execution. These checks are performed by a marketplace of third-party providers, coordinated through an on-chain registry. Providers stake ETH, compete on fees, and build reputation based on cryptographic evidence. Nodes verify execution integrity through redundant sampling and proof aggregation.</p>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Motivation</h2>
+                        <p>Smart contract interactions carry significant risk, particularly from malicious tokens, spoofed approvals, and scam interactions. Users currently rely on browser plugins or off-chain services with limited trust guarantees. This proposal embeds verifiable security checks into the transaction execution path via standardized on-chain coordination, providing trust-minimized safety tooling.</p>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Specification</h2>
+                        
+                        <h3>Transaction Type</h3>
+                        <p>This proposal introduces a new EIP-2718 typed transaction:</p>
+                        <ul style="list-style: disc; padding-left: 2rem; color: #4b5563; line-height: 1.8; margin-bottom: 1rem;">
+                            <li><strong>type=0x05</strong></li>
+                            <li><strong>RLP-encoded payload includes:</strong></li>
+                        </ul>
+                        
+                        <div class="code-example">
+                            <div class="code-header">Transaction Structure</div>
+                            <div class="code"><span class="keyword">struct</span> SecurityTransaction {
+    <span class="property">address</span> to;
+    <span class="property">uint256</span> value;
+    <span class="property">uint256</span> gasLimit;
+    <span class="property">uint256</span> maxFeePerGas;
+    <span class="property">uint256</span> maxPriorityFeePerGas;
+    <span class="property">bytes</span> data;
+    <span class="property">uint8[]</span> securityChecks;
+    <span class="property">uint256</span> maxSecurityDelay;
+    <span class="property">uint256</span> securityBudget;
+    <span class="property">uint256</span> nonce;
+    <span class="property">bytes</span> signature;
+}</div>
+                        </div>
+
+                        <h3>providerId Encoding (1 byte)</h3>
+                        <ul style="list-style: disc; padding-left: 2rem; color: #4b5563; line-height: 1.8;">
+                            <li><strong>MSB (0x80):</strong> Fault tolerance (0 = lenient, 1 = strict)</li>
+                            <li><strong>Lower 7 bits:</strong> Provider ID
+                                <ul style="list-style: circle; padding-left: 2rem; margin-top: 0.5rem;">
+                                    <li>0 = skip</li>
+                                    <li>1 = default provider</li>
+                                    <li>2–127 = specific provider</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>SecurityCheckRegistry Contract</h2>
+                        
+                        <div class="code-example">
+                            <div class="code-header">Provider Structure</div>
+                            <div class="code"><span class="keyword">struct</span> Provider {
+    <span class="property">address</span> operator;
+    <span class="property">string</span> endpoint;
+    <span class="property">uint256</span> stake;
+    <span class="property">uint256</span> reputation;
+    <span class="property">mapping</span>(<span class="property">uint8</span> => <span class="property">uint256</span>) minFeePerCheck;
+}</div>
+                        </div>
+
+                        <p style="margin-top: 1rem;">This contract manages:</p>
+                        <ul style="list-style: disc; padding-left: 2rem; color: #4b5563; line-height: 1.8;">
+                            <li>Registration/deregistration</li>
+                            <li>Stake requirements</li>
+                            <li>Mapping from check type → providers</li>
+                            <li>Default providers by reputation</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Execution Flow</h2>
+                        
+                        <ol style="list-style: decimal; padding-left: 2rem; color: #4b5563; line-height: 2;">
+                            <li><strong>Submission:</strong> type=5 transaction submitted to mempool or block.</li>
+                            <li><strong>Validation:</strong>
+                                <ul style="list-style: circle; padding-left: 2rem; margin-top: 0.5rem;">
+                                    <li>Check that allocated securityBudget is sufficient.</li>
+                                    <li>Send requests to specified and random providers.</li>
+                                </ul>
+                            </li>
+                            <li><strong>AB-Test Sampling:</strong>
+                                <ul style="list-style: circle; padding-left: 2rem; margin-top: 0.5rem;">
+                                    <li>Random fallback providers run redundant checks.</li>
+                                    <li>Store result hashes on-chain for later verification.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Result Aggregation:</strong>
+                                <ul style="list-style: circle; padding-left: 2rem; margin-top: 0.5rem;">
+                                    <li>If timeout (maxSecurityDelay) is exceeded and fault mode is strict, revert.</li>
+                                    <li>Else aggregate responses according to fault tolerance rules.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Execution:</strong>
+                                <ul style="list-style: circle; padding-left: 2rem; margin-top: 0.5rem;">
+                                    <li>If checks pass, execute transaction.</li>
+                                    <li>Otherwise, abort before state change.</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Cryptographic Proof Format</h2>
+                        
+                        <div class="code-example">
+                            <div class="code-header">Security Proof Structure</div>
+                            <div class="code"><span class="keyword">struct</span> SecurityProof {
+    <span class="property">uint256</span> providerId;
+    <span class="property">bytes32</span> resultHash;
+    <span class="property">uint256</span> timestamp;
+    <span class="property">bytes</span> signature;
+}</div>
+                        </div>
+
+                        <p style="margin-top: 1rem;">Proofs can be stored and verified on-chain or used in fraud proofs and audit logs.</p>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Rationale</h2>
+                        <ul style="list-style: disc; padding-left: 2rem; color: #4b5563; line-height: 1.8;">
+                            <li><strong>Backward Compatibility:</strong> Respects EIP-2718 typed transaction system. Legacy clients ignore unknown types.</li>
+                            <li><strong>User Sovereignty:</strong> Sender decides which checks and which providers are used.</li>
+                            <li><strong>Open Market:</strong> Anyone can register as a provider by staking tokens and exposing a compatible endpoint.</li>
+                            <li><strong>Fault Tolerance:</strong> Redundant sampling mitigates collusion or laziness from providers.</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Security Check Type Index (v0.1)</h2>
+                        
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                                <thead>
+                                    <tr style="background: #f3f4f6;">
+                                        <th style="padding: 1rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Index</th>
+                                        <th style="padding: 1rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Check Type</th>
+                                        <th style="padding: 1rem; text-align: left; border: 1px solid #e5e7eb; font-weight: 600;">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">0</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Malicious Token Detection</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Detect honeypots, fee traps using calldata and recipient analysis</td>
+                                    </tr>
+                                    <tr style="background: #f9fafb;">
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">1</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Dangerous Approvals</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Analyze token approvals (spender, behavior)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">2</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Calldata Pattern Screening</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Identify suspicious calldata patterns (e.g., scams)</td>
+                                    </tr>
+                                    <tr style="background: #f9fafb;">
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">3</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Risky Method Detection</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Detect known dangerous method selectors</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">4</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Sanction Detection</td>
+                                        <td style="padding: 1rem; border: 1px solid #e5e7eb;">Detect if the transaction is sanctioned</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p style="margin-top: 1rem;">Registry maintains an extensible check type index. New checks can be added via governance.</p>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Security Considerations</h2>
+                        
+                        <h3>Provider Non-Response</h3>
+                        <p><strong>Issue:</strong> A provider could not respond to a query.</p>
+                        <p><strong>Mitigation:</strong> Transactions contain a default or custom maxSecurityDelay to prevent indefinite delays or downtime. If the provider does not respond in time, it should be downscored and lose part of their stake as a provider.</p>
+                        
+                        <h3>False Negative (Unsafe Transaction Marked Safe)</h3>
+                        <p><strong>Issue:</strong> A provider could say a transaction is safe, even though it's not.</p>
+                        <p><strong>Note:</strong> If only checking "safe" transactions with a secondary source, that source could be malicious and report the transaction as "unsafe".</p>
+                        
+                        <h3>False Positive (Safe Transaction Marked Unsafe)</h3>
+                        <p><strong>Issue:</strong> A provider could say a transaction is unsafe, even though it's not.</p>
+                        <p><strong>Note:</strong> Same concern as false negatives regarding secondary validation sources.</p>
+                        
+                        <h3>Off-Chain Result Reproducibility</h3>
+                        <p><strong>Issue:</strong> Off-chain results are not reproducible on-chain.</p>
+                        <p><strong>Solution:</strong> Providers sign result hashes to be stored on-chain for verification and accountability.</p>
+                    </div>
+
+                    <div class="spec-section">
+                        <h2>Copyright</h2>
+                        <p>Copyright and related rights waived via CC0.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Page -->
+        <div id="timeline" class="page">
+            <div class="narrow-container">
+                <div class="timeline-content">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;" >Development Roadmap</h1>
+                    <p style="color: #6b7280; font-size: 1.1rem; margin-bottom: 3rem;" >Complete development plan from draft to mainnet activation</p>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-marker completed"></div>
+                            <div class="timeline-date" >October 2025</div>
+                            <h3 class="timeline-title" >EIP Draft Release</h3>
+                            <p class="timeline-description" >Initial specification published, community discussion opened on Ethereum Magicians forum, collecting feedback and suggestions. First prototype development initiated.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-date" >Nov-Dec 2025</div>
+                            <h3 class="timeline-title" >Community Feedback & Iteration</h3>
+                            <p class="timeline-description" >Optimize proposal based on community feedback, refine technical details. In-depth communication with core developers, security experts and wallet teams to ensure feasibility and compatibility.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-date" >Q1 2026</div>
+                            <h3 class="timeline-title" >Testnet Deployment</h3>
+                            <p class="timeline-description" >Deploy reference implementation on testnets like Sepolia for developers to test integration. Deploy demo applications and multiple security provider prototypes, begin practical testing.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-date" >Q2 2026</div>
+                            <h3 class="timeline-title" >Security Audit</h3>
+                            <p class="timeline-description" >Comprehensive security audits by renowned audit firms like Trail of Bits and OpenZeppelin to identify and fix potential issues. Complete bug bounty program.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-date" >Q3 2026</div>
+                            <h3 class="timeline-title" >Client Implementation</h3>
+                            <p class="timeline-description" >Major Ethereum clients (Geth, Nethermind, Besu, Erigon) complete implementation, conduct interoperability testing, prepare for mainnet deployment.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-date" >Q4 2026</div>
+                            <h3 class="timeline-title" >Mainnet Activation</h3>
+                            <p class="timeline-description" >Activated on Ethereum mainnet through hard fork. Wallets, DApps and security providers begin widespread adoption and integration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community Page -->
+        <div id="community" class="page">
+            <div class="container">
+                <div class="community-content">
+                    <h1 style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">Community</h1>
+                    <p style="color: #6b7280; font-size: 1.1rem; margin-bottom: 4rem; text-align: center; max-width: 700px; margin-left: auto; margin-right: auto;">
+                        Secure Transaction Type is an open, community-driven project. We welcome all developers, researchers, security experts and users to participate in improving the proposal.
+                    </p>
+
+                    <!-- Builder Program Section -->
+                    <div class="builder-hero">
+                        <h2>🚀 Builder Program</h2>
+                        <p class="subtitle">
+                            Get dedicated support, technical guidance, and launch visibility for your Secure Transaction Type integration. Join our builder program and ship with confidence.
+                        </p>
+                        <div class="builder-cta" style="margin-top: 2rem;">
+                            <a href="#" class="btn btn-primary btn-disabled" onclick="return false;" style="font-size: 1.1rem; padding: 1rem 2.5rem; margin-right: 1rem;">Apply Now</a>
+                            <a href="https://discord.com/invite/goplus" target="_blank" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Join Community</a>
+                        </div>
+                    </div>
+
+                    <div class="builder-overview">
+                        <h3>What We Offer</h3>
+                        <p style="color: #6b7280; line-height: 1.8; margin-bottom: 2rem;">
+                            Our builder program provides end-to-end support for teams integrating Secure Transaction Type. From initial architecture review to mainnet launch, we're here to help you succeed.
+                        </p>
+
+                        <h3 style="margin-bottom: 1.5rem;">Program Benefits</h3>
+                        <div class="builder-benefits">
+                            <div class="builder-benefit-item">
+                                <div class="builder-benefit-icon">💻</div>
+                                <div class="builder-benefit-text"><strong>Technical Guidance</strong>: Expert code reviews, architecture consultations, and best practices from our core team</div>
+                            </div>
+                            <div class="builder-benefit-item">
+                                <div class="builder-benefit-icon">📞</div>
+                                <div class="builder-benefit-text"><strong>Weekly Check-ins</strong>: Regular sync calls to track progress, resolve blockers, and align on milestones</div>
+                            </div>
+                            <div class="builder-benefit-item">
+                                <div class="builder-benefit-icon">🤝</div>
+                                <div class="builder-benefit-text"><strong>Priority Support</strong>: Direct access to maintainers for deep technical discussions and troubleshooting</div>
+                            </div>
+                            <div class="builder-benefit-item">
+                                <div class="builder-benefit-icon">🎤</div>
+                                <div class="builder-benefit-text"><strong>Launch Amplification</strong>: Featured placement across our channels and speaking opportunities at major events</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 style="font-size: 2rem; margin: 5rem 0 2rem; text-align: center;">Get Involved</h2>
+                    
+                    <div class="community-links">
+                        <a href="https://ethereum-magicians.org" class="community-link" target="_blank">
+                            <div class="community-link-icon">💬</div>
+                            <div class="community-link-title">Ethereum Magicians</div>
+                            <div class="community-link-desc">Join technical discussions and contribute to the EIP proposal</div>
+                        </a>
+
+                        <a href="https://github.com/ethereum/EIPs" class="community-link" target="_blank">
+                            <div class="community-link-icon">💻</div>
+                            <div class="community-link-title">GitHub</div>
+                            <div class="community-link-desc">Review code, submit PRs, and track development progress</div>
+                        </a>
+
+                        <a href="#" class="community-link">
+                            <div class="community-link-icon">📱</div>
+                            <div class="community-link-title">Discord</div>
+                            <div class="community-link-desc">Connect with developers and get real-time support</div>
+                        </a>
+
+                        <a href="#" class="community-link">
+                            <div class="community-link-icon">🐦</div>
+                            <div class="community-link-title">Twitter</div>
+                            <div class="community-link-desc">Follow updates, announcements, and community highlights</div>
+                        </a>
+
+                        <a href="#" class="community-link">
+                            <div class="community-link-icon">📚</div>
+                            <div class="community-link-title">Documentation</div>
+                            <div class="community-link-desc">Access integration guides, tutorials, and API references</div>
+                        </a>
+
+                        <a href="#" class="community-link">
+                            <div class="community-link-icon">📅</div>
+                            <div class="community-link-title">Community Calls</div>
+                            <div class="community-link-desc">Join bi-weekly discussions and stay informed on progress</div>
+                        </a>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="faq-section">
+                        <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">FAQ</h2>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>What types of projects are suitable for the Builder Program?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    We welcome all projects integrating Secure Transaction Type, including wallets, DApps, security service providers, infrastructure tools, and more. Whether you're just starting or already have a prototype, we're happy to provide support.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>Is the Builder Program free?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    Yes, the Builder Program is completely free. Our goal is to help more teams successfully integrate and implement Secure Transaction Type, promoting security improvements in the Ethereum ecosystem.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>What technical knowledge is required in advance?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    Basic Ethereum development experience and understanding of EIP-2718 typed transactions would be helpful. However, we provide detailed documentation and guidance, so it's fine even if you're encountering these concepts for the first time.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>When can it be used on mainnet?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    According to our roadmap, activation through hard fork is expected in Q4 2026. Before then, you can develop and test on testnets. We will regularly publish progress updates.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>How to become a security provider?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    Anyone can become a security provider by staking ETH. You need to implement standard verification interfaces and register with the provider registration contract. We provide reference implementations and detailed documentation to help you get started.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question" onclick="toggleFAQ(this)">
+                                <span>Can I use Secure Transaction Type with other Ethereum standards?</span>
+                                <span class="faq-toggle">+</span>
+                            </div>
+                            <div class="faq-answer">
+                                <div class="faq-answer-content">
+                                    Yes, Secure Transaction Type is designed to be compatible with other Ethereum standards and can be integrated into existing workflows. The security checks work at the transaction level and don't interfere with other protocol features.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Page -->
+        <div id="demo" class="page">
+            <div class="container">
+                <div class="demo-content">
+                    <div class="demo-hero">
+                        <h2 >🧪 Try Demo</h2>
+                        <p >Experience the complete process of Secure Transaction Type on testnet</p>
+                    </div>
+
+                    <h2 style="font-size: 2rem; margin-bottom: 2rem; text-align: center;">Steps</h2>
+                    
+                    <div class="demo-steps">
+                        <div class="demo-step">
+                            <div class="demo-step-icon">🎁</div>
+                            <div class="demo-step-title">1. Get Test Address & Tokens</div>
+                            <div class="demo-step-desc">Claim your test address and receive test ETH</div>
+                        </div>
+                        <div class="demo-step">
+                            <div class="demo-step-icon">🛡️</div>
+                            <div class="demo-step-title">2. Choose Provider</div>
+                            <div class="demo-step-desc">Select your trusted security provider</div>
+                        </div>
+                        <div class="demo-step">
+                            <div class="demo-step-icon">📤</div>
+                            <div class="demo-step-title">3. Send Transaction</div>
+                            <div class="demo-step-desc">Create and send secure transaction</div>
+                        </div>
+                        <div class="demo-step">
+                            <div class="demo-step-icon">✅</div>
+                            <div class="demo-step-title">4. View Results</div>
+                            <div class="demo-step-desc">Observe security checks in action</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 3rem;">
+                        <a href="#" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 3rem;" >Launch Demo App</a>
+                        <p style="margin-top: 1.5rem; color: #6b7280;">
+                            <span >Or check out</span> <a href="#" style="color: #3b82f6; text-decoration: none;">GitHub <span >repository</span></a> <span >for implementation details</span>
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 4rem; padding: 2rem; background: #fef3c7; border-radius: 0.75rem; border: 1px solid #fbbf24;">
+                        <div style="display: flex; gap: 1rem; align-items: start;">
+                            <span style="font-size: 1.5rem;">⚠️</span>
+                            <div>
+                                <strong style="color: #92400e;" >Testnet Environment</strong>
+                                <p style="color: #78350f; margin-top: 0.5rem; line-height: 1.7;" >This demo runs on testnet for demonstration and testing purposes only. Do not use unaudited implementations on mainnet or in production environments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://ethereum.org" target="_blank">Ethereum.org</a>
+                    <a href="https://eips.ethereum.org" target="_blank"><span >EIPs Official Site</span></a>
+                    <a href="https://ethereum-magicians.org" target="_blank">Ethereum Magicians</a>
+                </div>
+                <p class="footer-note" >Secure Transaction Type is an open standard proposal, community participation and contributions are welcome</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Add click handlers to all nav links
+        document.querySelectorAll('.nav-link, .demo-btn').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.dataset.page;
+                if (pageId) {
+                    showPage(pageId);
+                }
+            });
+        });
+
+        // Add click handlers to CTA buttons in content
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('[data-page]') || e.target.closest('[data-page]')) {
+                e.preventDefault();
+                const target = e.target.matches('[data-page]') ? e.target : e.target.closest('[data-page]');
+                const pageId = target.dataset.page;
+                if (pageId) {
+                    showPage(pageId);
+                }
+            }
+        });
+        
+        // FAQ toggle functionality
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+        
+        // Initialize - show home page by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

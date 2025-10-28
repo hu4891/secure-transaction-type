@@ -1,0 +1,58 @@
+# 🚀 开始部署你的网站
+
+## 📁 文件说明
+
+这个文件夹包含了部署到 Vercel 所需的所有文件：
+
+### 必需文件（用于部署）
+- `index.html` - 你的网站主页
+- `vercel.json` - Vercel 配置文件
+- `package.json` - 项目信息
+- `README.md` - 项目说明
+- `.gitignore` - Git 忽略文件（如果使用 Git）
+
+### 帮助文档（docs 文件夹）
+- `快速部署.md` - ⭐ **推荐先看** - 5分钟快速部署指南
+- `部署步骤.md` - 三种详细部署方法
+- `开始部署.md` - 完整项目说明
+
+---
+
+## ⚡ 最快部署方法（3步）
+
+### 1. 安装 Vercel CLI
+```bash
+npm install -g vercel
+```
+
+### 2. 登录 Vercel
+```bash
+vercel login
+```
+
+### 3. 部署网站
+在这个文件夹内运行：
+```bash
+vercel --prod
+```
+
+✅ 完成！你会得到一个网址如：https://your-site.vercel.app
+
+---
+
+## 📚 详细教程
+
+打开 `docs/快速部署.md` 查看详细步骤说明。
+
+---
+
+## 💡 其他部署方式
+
+1. **拖放上传**：访问 https://vercel.com/new，把这个文件夹拖进去
+2. **GitHub 部署**：先上传到 GitHub，然后在 Vercel 导入仓库
+
+详见 `docs/部署步骤.md`
+
+---
+
+祝部署顺利！🎉

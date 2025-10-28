@@ -1,0 +1,13 @@
+{
+  "name": "secure-transaction-type",
+  "version": "1.0.0",
+  "description": "Secure Transaction Type - Programmable Security for Ethereum",
+  "main": "index.html",
+  "scripts": {
+    "dev": "echo 'Open index.html in browser'",
+    "build": "echo 'No build needed for static site'"
+  },
+  "keywords": ["ethereum", "security", "blockchain"],
+  "author": "",
+  "license": "CC0-1.0"
+}
